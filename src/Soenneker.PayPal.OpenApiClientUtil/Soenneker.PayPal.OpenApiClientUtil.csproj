@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.PayPal.HttpClients" Version="11.0.214" />
+        <PackageReference Include="Soenneker.PayPal.HttpClients" Version="11.0.215" />
         <PackageReference Include="Soenneker.PayPal.OpenApiClient" Version="11.0.70" />
     </ItemGroup>
 </Project>
