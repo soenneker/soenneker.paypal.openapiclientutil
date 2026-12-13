@@ -18,9 +18,10 @@ public sealed class PayPalOpenApiClientUtil : IPayPalOpenApiClientUtil
 
     public PayPalOpenApiClientUtil(IPayPalOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<PayPalOpenApiClient>(async token =>
+        _client = new AsyncSingleton<PayPalOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IPayPalOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
