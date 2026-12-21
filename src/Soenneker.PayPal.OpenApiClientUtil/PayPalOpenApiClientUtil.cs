@@ -14,6 +14,7 @@ namespace Soenneker.PayPal.OpenApiClientUtil;
 /// <inheritdoc cref="IPayPalOpenApiClientUtil" />
 public sealed class PayPalOpenApiClientUtil : IPayPalOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<PayPalOpenApiClient> _client;
 
     public PayPalOpenApiClientUtil(IPayPalOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class PayPalOpenApiClientUtil : IPayPalOpenApiClientUtil
             var clientProvider = (IPayPalOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             if (httpClient.BaseAddress is not null)
                 requestAdapter.BaseUrl = httpClient.BaseAddress.ToString().TrimEnd('/');
